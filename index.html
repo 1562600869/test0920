@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考研辅导管理系统</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 考研辅导管理系统</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="students">学员档案</button>
+                <button class="tab-btn" data-tab="exams">模拟考试</button>
+                <button class="tab-btn" data-tab="teachers">辅导老师</button>
+                <button class="tab-btn" data-tab="progress">进步统计</button>
+                <button class="tab-btn" data-tab="ranking">本月排行</button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="students" class="tab-content active">
+                <div class="section-header">
+                    <h2>学员档案</h2>
+                    <button class="btn-primary" onclick="showStudentForm()">+ 添加学员</button>
+                </div>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>姓名</th>
+                                <th>手机</th>
+                                <th>报考学校</th>
+                                <th>目标专业</th>
+                                <th>备考状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="exams" class="tab-content">
+                <div class="section-header">
+                    <h2>模拟考试记录</h2>
+                    <button class="btn-primary" onclick="showExamForm()">+ 添加成绩</button>
+                </div>
+                <div class="filter-bar">
+                    <label>筛选学员：
+                        <select id="examFilter" onchange="loadExams()">
+                            <option value="">全部学员</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="table-container">
+                    <table id="examsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>学员</th>
+                                <th>考试日期</th>
+                                <th>政治</th>
+                                <th>英语</th>
+                                <th>数学</th>
+                                <th>专业课</th>
+                                <th>总分</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="teachers" class="tab-content">
+                <div class="section-header">
+                    <h2>辅导老师</h2>
+                    <button class="btn-primary" onclick="showTeacherForm()">+ 添加老师</button>
+                </div>
+                <div class="table-container">
+                    <table id="teachersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>姓名</th>
+                                <th>负责科目</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="progress" class="tab-content">
+                <div class="section-header">
+                    <h2>进步统计</h2>
+                    <div class="filter-bar">
+                        <label>选择学员：
+                            <select id="progressStudent" onchange="loadProgress()">
+                                <option value="">请选择学员</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div id="progressContainer" class="progress-container">
+                    <p class="empty-hint">请选择学员查看最近三次模拟考成绩对比</p>
+                </div>
+            </section>
+
+            <section id="ranking" class="tab-content">
+                <div class="section-header">
+                    <h2>本月模拟考平均分排行</h2>
+                    <div class="filter-bar">
+                        <label>选择月份：
+                            <input type="month" id="rankingMonth" onchange="loadRanking()">
+                        </label>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="rankingTable">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>学员</th>
+                                <th>平均分</th>
+                                <th>考试次数</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">标题</h2>
+            <form id="modalForm" onsubmit="handleFormSubmit(event)">
+                <div id="formFields"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
